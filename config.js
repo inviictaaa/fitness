@@ -7,8 +7,8 @@
 // Never put the "service_role" key here.
 // ---------------------------------------------------------------
 
-export const SUPABASE_URL = 'https://YOUR-PROJECT-ID.supabase.co';
-export const SUPABASE_ANON_KEY = 'YOUR-ANON-PUBLIC-KEY';
+export const SUPABASE_URL = 'https://havqphuakfratsxrcbit.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_aVtHYJaKd71q7MqobXqmgg_w1Dpcijr';
 
 // Supabase logins need an email, so usernames are turned into "username@EMAIL_DOMAIN"
 // behind the scenes. No email is ever sent. If signup says the email is invalid,
