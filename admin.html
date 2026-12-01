@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — FitCrew</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="nav"></header>
+  <main class="wrap page">
+    <div class="page-head">
+      <div>
+        <h1>Admin</h1>
+        <p>Run the crew: members, posts, announcements, and the invite code.</p>
+      </div>
+    </div>
+
+    <div class="stats-row" id="stats"></div>
+
+    <div class="two-col">
+      <form class="panel" id="announce-form">
+        <div class="panel-title"><h2>Announcement</h2></div>
+        <label class="field"><span>Shown at the top of everyone's feed</span>
+          <textarea id="announcement" maxlength="400" placeholder="Leave empty for no announcement."></textarea>
+        </label>
+        <button class="btn primary" type="submit">Save announcement</button>
+      </form>
+
+      <form class="panel" id="invite-form">
+        <div class="panel-title"><h2>Invite code</h2></div>
+        <label class="field"><span>New members must enter this to sign up</span>
+          <input type="text" id="invite" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Leave empty to allow anyone to sign up">
+          <div class="hint">Changing it doesn't affect people who already have accounts.</div>
+        </label>
+        <button class="btn primary" type="submit">Save invite code</button>
+      </form>
+    </div>
+
+    <section class="panel" style="margin-top:20px" aria-label="Members">
+      <div class="panel-title"><h2>Members</h2><span class="small muted" id="member-count"></span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Username</th><th>Joined</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="members"></tbody>
+        </table>
+      </div>
+      <p class="hint">Forgot-password help: Supabase dashboard → Authentication → Users → select the user → set a new password.</p>
+    </section>
+
+    <section class="panel" style="margin-top:20px" aria-label="Recent posts">
+      <div class="panel-title"><h2>Recent posts</h2></div>
+      <div id="posts"></div>
+    </section>
+  </main>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

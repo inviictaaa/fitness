@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tracker — FitCrew</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="nav"></header>
+  <main class="wrap page">
+    <div class="page-head">
+      <div>
+        <h1>Daily tracker</h1>
+        <p>Your checklist and water, with the whole crew's day next to it.</p>
+      </div>
+      <div class="daynav" role="group" aria-label="Choose day">
+        <button class="btn sm" id="prev" type="button" aria-label="Previous day">Back</button>
+        <div class="day-label" id="day-label" aria-live="polite"></div>
+        <button class="btn sm" id="next" type="button" aria-label="Next day">Next</button>
+        <button class="btn quiet sm" id="today" type="button">Today</button>
+      </div>
+    </div>
+
+    <div class="layout-tracker">
+      <div class="col">
+        <section class="panel" id="mine" aria-label="Your checklist"></section>
+        <section class="panel" id="water" aria-label="Water"></section>
+      </div>
+      <div class="col">
+        <section class="panel" id="streak" aria-label="Streak"></section>
+        <section class="panel" id="team" aria-label="The crew"></section>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="js/tracker.js"></script>
+</body>
+</html>

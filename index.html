@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitCrew — log in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="login">
+    <section class="login-hero">
+      <div class="brand">FitCrew</div>
+      <div>
+        <h1 class="hero-line"><span>Show up.</span><span>Check in.</span><span>Get counted.</span></h1>
+        <p class="hero-copy">A shared training log for your crew. Post your workouts, tick off your day, and see who's putting in the work.</p>
+      </div>
+      <div class="hero-tally" aria-hidden="true">
+        <span class="tally"><span class="tally-group"><i></i><i></i><i></i><i></i><i class="slash"></i></span><span class="tally-group"><i></i><i></i><i></i><i></i><i class="slash"></i></span><span class="tally-group"><i></i><i></i><i></i><i></i><i class="slash"></i></span><span class="tally-group"><i></i><i></i></span></span>
+        <span class="cap">A 17-day streak, counted the old way.</span>
+      </div>
+    </section>
+
+    <section class="login-side">
+      <div class="auth-card">
+        <div id="notice" class="banner" hidden></div>
+        <div class="panel">
+          <div class="tabs" role="tablist" aria-label="Log in or sign up">
+            <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="auth-form">Log in</button>
+            <button type="button" role="tab" id="tab-signup" aria-selected="false" aria-controls="auth-form">Sign up</button>
+          </div>
+          <form id="auth-form" novalidate>
+            <label class="field"><span>Username</span>
+              <input type="text" id="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required>
+              <div class="hint" id="username-hint" hidden>3–20 letters, numbers, or underscores.</div>
+            </label>
+            <label class="field"><span>Password</span>
+              <input type="password" id="password" autocomplete="current-password" minlength="8" required>
+              <div class="hint" id="password-hint" hidden>At least 8 characters. There's no password reset, so keep it somewhere safe.</div>
+            </label>
+            <label class="field" id="code-field" hidden><span>Invite code</span>
+              <input type="text" id="code" autocomplete="off" autocapitalize="none" spellcheck="false">
+              <div class="hint">Ask whoever runs this crew. Leave blank if you weren't given one.</div>
+            </label>
+            <p class="form-error" id="error" role="alert"></p>
+            <button class="btn primary" id="submit" type="submit" style="width:100%">Log in</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

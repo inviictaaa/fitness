@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feed — FitCrew</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="nav"></header>
+  <main class="wrap page">
+    <div class="page-head">
+      <div>
+        <h1>The feed</h1>
+        <p>What everybody did, and how they're looking.</p>
+      </div>
+    </div>
+
+    <div class="layout-feed">
+      <div id="announcement" class="banner" hidden></div>
+
+      <form id="composer" class="panel composer">
+        <div class="cats" role="radiogroup" aria-label="Post type">
+          <label class="cat-radio"><input type="radio" name="cat" value="workout" checked><span>Workout</span></label>
+          <label class="cat-radio"><input type="radio" name="cat" value="progress"><span>Progress check</span></label>
+          <label class="cat-radio"><input type="radio" name="cat" value="general"><span>General</span></label>
+        </div>
+        <label class="field" style="margin:0">
+          <span class="sr" style="position:absolute;left:-9999px">Post text</span>
+          <textarea id="body" maxlength="2000" placeholder="What did you do today?" required></textarea>
+        </label>
+        <div id="preview" class="preview" hidden>
+          <img id="preview-img" alt="Selected photo preview">
+          <button type="button" class="btn sm" id="remove-photo">Remove photo</button>
+        </div>
+        <div class="composer-bar">
+          <label class="btn quiet file-btn">
+            <input type="file" id="photo" accept="image/*">
+            <span id="photo-label">Add a photo</span>
+          </label>
+          <button class="btn primary" id="post-btn" type="submit">Post</button>
+        </div>
+        <p class="hint" id="progress-hint" hidden>Progress checks need a photo.</p>
+      </form>
+
+      <div class="filters" role="group" aria-label="Filter posts">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="workout" aria-pressed="false">Workouts</button>
+        <button type="button" data-filter="progress" aria-pressed="false">Progress checks</button>
+        <button type="button" data-filter="general" aria-pressed="false">General</button>
+      </div>
+
+      <button type="button" class="btn primary new-pill" id="new-pill" hidden>New activity. Refresh the feed.</button>
+
+      <div id="list" style="display:grid;gap:20px"></div>
+      <button type="button" class="btn" id="more" hidden>Load more</button>
+    </div>
+  </main>
+  <script type="module" src="js/feed.js"></script>
+</body>
+</html>
